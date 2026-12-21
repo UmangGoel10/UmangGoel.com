@@ -34,3 +34,13 @@ export function Mark({ className }: { className?: string }) {
     </svg>
   );
 }
+
+// Tabler "arrow-up-right" (MIT), the arrow the reference uses on list links.
+export function ArrowUpRight({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M17 7l-10 10" />
+      <path d="M8 7l9 0l0 9" />
+    </svg>
+  );
+}
