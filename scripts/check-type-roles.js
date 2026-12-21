@@ -13,9 +13,11 @@ globalThis.checkTypeRoles = () => {
 
     // Task 2: shared text pieces
     { selector: "section h2", all: true, styles: { fontFamily: /^"Plus Jakarta Sans"/, fontSize: "20px", fontStyle: "italic", fontWeight: "500", lineHeight: "27.5px", color: "oklch(0.205 0 0)" } },
-    { selector: "[data-arrow-link]", all: true, styles: { display: "inline-flex", columnGap: "2px", color: "oklch(0.556 0 0)" } },
+    // inline-flex computes to "flex" inside a flex row (blockification), so either is right.
+    { selector: "[data-arrow-link]", all: true, styles: { display: /^(inline-)?flex$/, columnGap: "2px", color: "oklch(0.556 0 0)" } },
     { selector: "[data-arrow-link]", pseudo: "::after", all: true, styles: { height: "1.5px", width: "0px", bottom: "-2px", transitionDuration: "0.3s" } },
-    { selector: "a[data-button]", all: true, styles: { height: "32px", fontSize: "14px", fontWeight: "500", borderTopLeftRadius: "10px" } },
+    { selector: "#about a[data-button]", all: true, styles: { height: "32px", fontSize: "14px", fontWeight: "500", borderTopLeftRadius: "10px" } },
+    { selector: "#projects a[data-button]", styles: { height: "28px", fontSize: "12.8px", fontWeight: "500" } },
     // Review Focus 3: keyboard focus is visible on links and buttons
     { selector: "a[data-button]", focus: true, styles: { boxShadow: /0px 0px 0px 3px/ } },
     { selector: "[data-arrow-link]", focus: true, styles: { outlineStyle: "solid", outlineWidth: "2px" } },
@@ -39,6 +41,32 @@ globalThis.checkTypeRoles = () => {
     { selector: "#performance [role='region']", styles: { overflowX: "auto" } },
     // Review Focus 1: nothing makes the page scroll sideways
     { name: "no horizontal page overflow", assert: () => document.documentElement.scrollWidth <= window.innerWidth },
+
+    // Task 5: lists and socials
+    { selector: "#projects h3, #experience h3, #achievements h3", all: true, styles: { fontSize: "16px", fontWeight: "400", lineHeight: "24px", color: "oklch(0.205 0 0)" } },
+    { selector: "#projects [data-role='body'], #experience [data-role='body'], #achievements [data-role='body']", all: true, styles: { fontSize: "14px", lineHeight: "20px", color: "oklch(0.556 0 0)" } },
+    { selector: "#projects [data-arrow-link]", all: true, styles: { fontSize: "12px" } },
+    { selector: "#socials [data-arrow-link]", all: true, styles: { fontSize: "14px" } },
+    { selector: "#experience [data-role='dates']", all: true, styles: { fontSize: "14px", fontVariantNumeric: "tabular-nums", color: "oklch(0.556 0 0)" } },
+    { selector: "#stack [data-role='tech']", all: true, styles: { fontFamily: /^"Geist Mono"/, fontSize: "12px", lineHeight: "16px" } },
+    // Review Focus 5: a project without a repository shows no empty link slot
+    {
+      name: "Campus Street View row exists without a link",
+      assert: () => {
+        const row = document.querySelector("#projects [data-project='Campus Street View']");
+        return Boolean(row) && !row.querySelector("[data-arrow-link]") && !row.querySelector("[data-role='links']");
+      },
+    },
+    // Review Focus 4: with reduced motion the arrow links change instantly (run with reduced motion emulated)
+    {
+      name: "reduced motion: arrow links have no transition",
+      assert: () => {
+        const links = [...document.querySelectorAll("[data-arrow-link]")];
+        if (links.length === 0) return false;
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+        return links.every((el) => getComputedStyle(el).transitionProperty === "none" && getComputedStyle(el, "::after").transitionProperty === "none");
+      },
+    },
   ];
 
   // Colours are compared as rendered pixels: the build may serialise oklch()
