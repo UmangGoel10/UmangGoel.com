@@ -37,7 +37,8 @@ globalThis.checkTypeRoles = () => {
     // Section order and names (Umang's order, 2026-12-21).
     { name: "sections in order: about, projects, experience, achievements, github, stack, socials", assert: () => [...document.querySelectorAll("main > section")].map((section) => section.id).join(",") === "about,projects,experience,achievements,github,stack,socials" },
     { name: "contributions section is titled github.", assert: () => document.querySelector("#github h2")?.textContent.trim() === "github." },
-    { name: "header extras link points at #github", assert: () => Boolean(document.querySelector('header nav a[href="#github"]')) },
+    { name: "header extras link points at the github section", assert: () => Boolean(document.querySelector('header nav a[href="/#github"]')) },
+    { name: "header links to the résumé page", assert: () => Boolean(document.querySelector('header a[href="/resume"][aria-label="Résumé"]')) },
     // The intro carries the credentials and a smooth pointer to the résumé page.
     { name: "intro mentions credentials", assert: () => { const text = [...document.querySelectorAll("#about p.intro")].map((p) => p.textContent).join(" "); return /BITS Pilani, Goa/.test(text) && /ICPC/.test(text) && /Developers’ Society/.test(text) && /merit scholarship/.test(text); } },
     { name: "intro links to the résumé page", assert: () => Boolean(document.querySelector('#about p.intro a[href="/resume"]')) },

@@ -17,7 +17,7 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader current="home" />
       <main id="content" className="mx-auto w-full max-w-screen-sm py-14">
         <Intro />
         <Projects />
