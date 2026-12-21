@@ -7,7 +7,6 @@ export type Project = {
   details: string[];
   stack: string[];
   cover: string;
-  tone: "blue" | "green" | "orange" | "pink";
   repository?: string;
 };
 
@@ -18,6 +17,7 @@ export const profile = {
   github: `https://github.com/${githubUsername}`,
   linkedin: "https://www.linkedin.com/in/umang-goel-7a0b52311/",
   email: "f20240641@goa.bits-pilani.ac.in",
+  codeforces: "https://codeforces.com/profile/UmangGoel19",
 };
 
 export const projects: Project[] = [
@@ -33,7 +33,6 @@ export const projects: Project[] = [
     ],
     stack: ["Agent memory", "Retrieval", "Systems design"],
     cover: "/art/tessera.webp",
-    tone: "blue",
     repository: "Tessera",
   },
   {
@@ -48,7 +47,6 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "PPO", "LLM routing"],
     cover: "/art/router.webp",
-    tone: "green",
     repository: "Router-RL",
   },
   {
@@ -63,7 +61,6 @@ export const projects: Project[] = [
     ],
     stack: ["React", "Bun", "Python", "Trigger.dev", "BAML"],
     cover: "/art/interview.webp",
-    tone: "orange",
     repository: "AI-Interview-Platform",
   },
   {
@@ -78,14 +75,12 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "Leaflet", "Photo Sphere Viewer", "Dijkstra’s algorithm"],
     cover: "/art/campus.webp",
-    tone: "pink",
   },
 ];
 
 export const experience = [
   {
     initials: "G",
-    tone: "green",
     organization: "GenQuery",
     role: "Software Engineering Intern",
     dates: "May – Jul 2026",
@@ -94,7 +89,6 @@ export const experience = [
   },
   {
     initials: "D",
-    tone: "blue",
     organization: "DaSH Lab",
     role: "AI Engineering Intern",
     dates: "Nov 2025 – Jun 2026",
@@ -103,7 +97,6 @@ export const experience = [
   },
   {
     initials: "DS",
-    tone: "pink",
     organization: "Developers’ Society",
     role: "AI Vertical Head",
     dates: "Since May 2026",
@@ -113,14 +106,14 @@ export const experience = [
 ];
 
 export const achievements = [
-  { title: "ICPC Regionalist", detail: "Qualified for the 2026 ICPC Regionals.", tone: "orange", symbol: "✳" },
-  { title: "Codeforces Specialist", detail: "1597 peak rating.", tone: "blue", symbol: "⌘", href: "https://codeforces.com/profile/UmangGoel19" },
-  { title: "100% merit scholarship", detail: "Awarded to the top 2% at BITS Pilani, Goa.", tone: "green", symbol: "✦" },
+  { title: "ICPC Regionalist", detail: "Qualified for the 2026 ICPC Regionals." },
+  { title: "Codeforces Specialist", detail: "1597 peak rating.", href: profile.codeforces },
+  { title: "100% merit scholarship", detail: "Awarded to the top 2% at BITS Pilani, Goa." },
 ];
 
 export const stack = [
-  { label: "Languages", tone: "blue", tools: ["Python", "TypeScript", "C++", "Java"] },
-  { label: "Web & backend", tone: "green", tools: ["React", "Next.js", "Bun", "FastAPI"] },
-  { label: "AI & data", tone: "orange", tools: ["PyTorch", "scikit-learn", "LangGraph", "NumPy"] },
-  { label: "Infrastructure", tone: "pink", tools: ["Git", "Docker", "MySQL", "Supabase"] },
+  { label: "Languages", tools: ["Python", "TypeScript", "C++", "Java"] },
+  { label: "Web & backend", tools: ["React", "Next.js", "Bun", "FastAPI"] },
+  { label: "AI & data", tools: ["PyTorch", "scikit-learn", "LangGraph", "NumPy"] },
+  { label: "Infrastructure", tools: ["Git", "Docker", "MySQL", "Supabase"] },
 ];

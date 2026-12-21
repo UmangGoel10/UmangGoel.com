@@ -17,6 +17,7 @@ const paths: Record<string, ReactNode> = {
   trophy: <><path d="M6 4h8v4a4 4 0 1 1-8 0V4Zm0 1H3v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 2v4m-4 0h8" /></>,
   terminal: <><rect x="2.5" y="4" width="15" height="12" rx="2" /><path d="m6 8 2 2-2 2m4 0h3" /></>,
   chevron: <path d="m6 8 4 4 4-4" />,
+  codeforces: <><rect x="2.5" y="8" width="4" height="9" rx="1" /><rect x="8" y="3" width="4" height="14" rx="1" /><rect x="13.5" y="10.5" width="4" height="6.5" rx="1" /></>,
 };
 
 export function Icon({ name, size = 18 }: { name: keyof typeof paths; size?: number }) {
@@ -31,6 +32,16 @@ export function Mark({ className }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 36 36" className={className} fill="none">
       <path fill="currentColor" d="M18 1.5c.7 10.4 6.1 15.8 16.5 16.5C24.1 18.7 18.7 24.1 18 34.5 17.3 24.1 11.9 18.7 1.5 18 11.9 17.3 17.3 11.9 18 1.5Z" />
+    </svg>
+  );
+}
+
+// Tabler "arrow-up-right" (MIT), the arrow the reference uses on list links.
+export function ArrowUpRight({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M17 7l-10 10" />
+      <path d="M8 7l9 0l0 9" />
     </svg>
   );
 }
