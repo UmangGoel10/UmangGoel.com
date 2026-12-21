@@ -4,8 +4,8 @@
 // Run with Playwright: pass this function a `page` whose context can open new
 // tabs (each new tab has fresh sessionStorage), e.g. via the Playwright MCP
 // `browser_run_code` tool. Returns a list of failures; [] means it behaves.
-export async function checkIntro(page) {
-  const url = "http://127.0.0.1:3100/";
+export async function checkIntro(page, baseURL = "http://127.0.0.1:3100") {
+  const url = `${baseURL}/`;
   const context = page.context();
   const failures = [];
   const expect = (ok, message) => { if (!ok) failures.push(message); };

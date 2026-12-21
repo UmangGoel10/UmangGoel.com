@@ -2,13 +2,13 @@
 // Run with Playwright: pass this function a `page` whose browser can open a
 // fresh context, e.g. via the Playwright MCP `browser_run_code` tool. Returns
 // a list of failures; [] means it behaves.
-export async function checkPreviews(page) {
+export async function checkPreviews(page, baseURL = "http://127.0.0.1:3100") {
   const failures = [];
   const expect = (ok, message) => { if (!ok) failures.push(message); };
   const context = await page.context().browser().newContext({ viewport: { width: 1440, height: 900 } });
   const tab = await context.newPage();
   await tab.addInitScript(() => sessionStorage.setItem("home-intro-started", "true"));
-  await tab.goto("http://127.0.0.1:3100/");
+  await tab.goto(`${baseURL}/`);
   // The site scrolls smoothly; turn that off here so links are measured where they settle.
   await tab.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
   await tab.waitForTimeout(1200);
