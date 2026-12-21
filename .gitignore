@@ -43,3 +43,7 @@ next-env.d.ts
 # local tooling
 /.remember
 /supertool
+
+# browser automation scratch
+/.playwright-mcp
+/.impeccable/*.cache.json
