@@ -7,9 +7,9 @@ import { achievements, experience, profile, stack } from "./portfolio";
 import { ProjectSection } from "./project-section";
 
 const credentials = [
-  { icon: "graduation", tone: "blue", title: "BITS Pilani, Goa", detail: "B.E. Computer Science · ’28" },
-  { icon: "trophy", tone: "orange", title: "ICPC Regionalist", detail: "Qualified for 2026 Regionals" },
-  { icon: "terminal", tone: "green", title: "AI Vertical Head", detail: "Developers’ Society" },
+  { icon: "graduation", title: "BITS Pilani, Goa", detail: "B.E. Computer Science · ’28" },
+  { icon: "trophy", title: "ICPC Regionalist", detail: "Qualified for 2026 Regionals" },
+  { icon: "terminal", title: "AI Vertical Head", detail: "Developers’ Society" },
 ];
 
 export default function Home() {
@@ -52,9 +52,9 @@ export default function Home() {
           </figure>
 
           <ul className="credentials" aria-label="Credentials">
-            {credentials.map(({ icon, tone, title, detail }) => (
+            {credentials.map(({ icon, title, detail }) => (
               <li key={title}>
-                <div className={`credential-icon tone-${tone}`}><Icon name={icon} size={20} /></div>
+                <div className="credential-icon"><Icon name={icon} size={20} /></div>
                 <div><strong>{title}</strong><span>{detail}</span></div>
               </li>
             ))}
@@ -69,7 +69,7 @@ export default function Home() {
             {experience.map((item) => (
               <details className="experience-row" key={item.organization}>
                 <summary>
-                  <span className={`experience-mark tone-${item.tone}`}>{item.initials}</span>
+                  <span className="experience-mark">{item.initials}</span>
                   <span className="experience-primary"><strong>{item.role}</strong><span>{item.organization}</span></span>
                   <span className="experience-date">{item.dates}</span>
                   <span className="experience-chevron"><Icon name="chevron" size={18} /></span>
@@ -84,8 +84,7 @@ export default function Home() {
           <div className="section-heading"><h2 id="achievements-title">Achievements</h2></div>
           <ul className="achievement-grid">
             {achievements.map((achievement) => (
-              <li className={`achievement tone-${achievement.tone}`} key={achievement.title}>
-                <span className="achievement-symbol" aria-hidden="true">{achievement.symbol}</span>
+              <li className="achievement" key={achievement.title}>
                 <h3>{achievement.href ? <a href={achievement.href}>{achievement.title}<Icon name="upRight" size={16} /></a> : achievement.title}</h3>
                 <p>{achievement.detail}</p>
               </li>
@@ -98,8 +97,8 @@ export default function Home() {
         <section id="uses" className="section" aria-labelledby="uses-title">
           <div className="section-heading"><h2 id="uses-title">What I <em>use</em></h2></div>
           <div className="stack-grid">
-            {stack.map(({ label, tone, tools }) => (
-              <div key={label} className={`stack-group tone-${tone}`}>
+            {stack.map(({ label, tools }) => (
+              <div key={label} className="stack-group">
                 <h3>{label}</h3>
                 <ul className="tags">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
               </div>

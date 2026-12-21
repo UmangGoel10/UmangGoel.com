@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 
 const links = [
-  ["about", "About", "orange"],
-  ["projects", "Projects", "blue"],
-  ["experience", "Experience", "green"],
-  ["achievements", "Achievements", "pink"],
-  ["github", "GitHub activity", "green"],
-  ["uses", "Uses", "blue"],
-  ["contact", "Contact", "orange"],
+  ["about", "About"],
+  ["projects", "Projects"],
+  ["experience", "Experience"],
+  ["achievements", "Achievements"],
+  ["github", "GitHub activity"],
+  ["uses", "Uses"],
+  ["contact", "Contact"],
 ] as const;
 
 export function PortfolioIndex() {
@@ -28,8 +28,8 @@ export function PortfolioIndex() {
 
   return (
     <nav className="portfolio-index" aria-label="Portfolio index">
-      {links.map(([id, label, tone]) => (
-        <a href={`#${id}`} key={id} className={`tone-${tone}`} aria-current={id === current ? "location" : undefined}>
+      {links.map(([id, label]) => (
+        <a href={`#${id}`} key={id} aria-current={id === current ? "location" : undefined}>
           <i />{label}
         </a>
       ))}
