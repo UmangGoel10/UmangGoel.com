@@ -1,10 +1,10 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { getProjectRepositories } from "@/app/github-repositories";
 import { Icon } from "@/app/icons";
 import { profile } from "@/app/portfolio";
 import { buttonClass } from "@/components/button";
 import { Section } from "@/components/section";
+import { IntroProfile } from "./intro-profile";
 
 function ProseLink({ href, children }: { href?: string; children: ReactNode }) {
   if (!href) return children;
@@ -20,23 +20,7 @@ export async function Intro() {
 
   return (
     <Section id="about" className="space-y-4">
-      <div className="flex items-center gap-5">
-        <Image
-          src="/art/umang.webp"
-          alt="Portrait of Umang Goel"
-          width={60}
-          height={60}
-          unoptimized
-          preload
-          className="size-15 shrink-0 rounded-full object-cover"
-        />
-        <div>
-          <h1 className="text-2xl leading-snug font-semibold tracking-tight text-primary">Umang Goel</h1>
-          <p data-role="role" className="text-base leading-snug text-muted-foreground">
-            Software &amp; AI systems
-          </p>
-        </div>
-      </div>
+      <IntroProfile />
 
       <p className="intro text-sm leading-6 text-pretty text-muted-foreground">
         I study computer science at <ProseLink href="https://www.bits-pilani.ac.in/goa/">BITS Pilani, Goa</ProseLink>.
