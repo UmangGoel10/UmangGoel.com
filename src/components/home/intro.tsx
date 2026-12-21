@@ -4,7 +4,8 @@ import { Icon } from "@/app/icons";
 import { profile } from "@/app/portfolio";
 import { buttonClass } from "@/components/button";
 import { Section } from "@/components/section";
-import { IntroProfile } from "./intro-profile";
+import { IntroOverlay } from "./intro-overlay";
+import { ProfileHeader } from "./profile-header";
 
 function ProseLink({ href, children }: { href?: string; children: ReactNode }) {
   if (!href) return children;
@@ -20,7 +21,8 @@ export async function Intro() {
 
   return (
     <Section id="about" className="space-y-4">
-      <IntroProfile />
+      <IntroOverlay />
+      <ProfileHeader />
 
       <p className="intro text-sm leading-6 text-pretty text-muted-foreground">
         I study computer science at <ProseLink href="https://www.bits-pilani.ac.in/goa/">BITS Pilani, Goa</ProseLink>.
