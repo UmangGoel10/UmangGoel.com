@@ -1,5 +1,5 @@
 const base =
-  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border font-medium whitespace-nowrap transition-[background-color,border-color,color] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px [&_svg]:size-4 [&_svg]:shrink-0";
+  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border font-medium whitespace-nowrap transition-[background-color,border-color,color] active:translate-y-px [&_svg]:size-4 [&_svg]:shrink-0";
 
 const sizes = {
   default: "h-8 px-2.5 text-sm",

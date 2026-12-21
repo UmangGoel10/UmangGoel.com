@@ -34,7 +34,8 @@
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --border: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* Darker than the reference's 0.708 so focus rings reach 3:1 (4.7:1 on white). */
+  --ring: oklch(0.556 0 0);
   --radius: 0.625rem;
 }
 

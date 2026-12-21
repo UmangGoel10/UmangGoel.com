@@ -7,6 +7,32 @@
 // A role is { selector, styles?, all?, pseudo?, focus?, count? } or
 // { name, assert } for a whole-page condition.
 globalThis.checkTypeRoles = () => {
+  // Colours are compared as rendered pixels: the build may serialise oklch()
+  // as an equivalent lab(), so comparing strings would test the serialiser.
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  const pixel = (value) => {
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = "#000";
+    context.fillStyle = value;
+    context.fillRect(0, 0, 1, 1);
+    return [...context.getImageData(0, 0, 1, 1).data];
+  };
+  const isColour = (value) => typeof value === "string" && /^(oklch|oklab|lab|rgba?|color|color-mix)\(/.test(value);
+  const sameColour = (a, b) => pixel(a).every((channel, i) => Math.abs(channel - pixel(b)[i]) <= 2);
+  const luminance = (value) => {
+    const [r, g, b] = pixel(value).slice(0, 3).map((channel) => {
+      const c = channel / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => {
+    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (high + 0.05) / (low + 0.05);
+  };
+
   const roles = [
     // Task 1: tokens and page shell
     { selector: "body", styles: { fontFamily: /^Geist/, backgroundColor: "oklch(1 0 0)", color: "oklch(0.145 0 0)" } },
@@ -20,8 +46,18 @@ globalThis.checkTypeRoles = () => {
     { selector: "#about a[data-button]", all: true, styles: { height: "32px", fontSize: "14px", fontWeight: "500", borderTopLeftRadius: "10px" } },
     { selector: "#projects a[data-button]", styles: { height: "28px", fontSize: "12.8px", fontWeight: "500" } },
     // Review Focus 3: keyboard focus is visible on links and buttons
-    { selector: "a[data-button]", focus: true, styles: { boxShadow: /0px 0px 0px 3px/ } },
-    { selector: "[data-arrow-link]", focus: true, styles: { outlineStyle: "solid", outlineWidth: "2px" } },
+    // Every link and button gets a solid 2px outline (also painted in forced-colors mode)...
+    { selector: "a[data-button], [data-arrow-link]", all: true, focus: true, styles: { outlineStyle: "solid", outlineWidth: "2px" } },
+    // ...whose colour has at least 3:1 contrast with the page (WCAG 1.4.11).
+    {
+      name: "focus ring contrast is at least 3:1",
+      assert: () => [...document.querySelectorAll("a[data-button], [data-arrow-link]")].every((el) => {
+        el.focus({ focusVisible: true });
+        const ring = getComputedStyle(el).outlineColor;
+        el.blur();
+        return contrast(ring, getComputedStyle(document.body).backgroundColor) >= 3;
+      }),
+    },
 
     // Task 3: header, intro, footer
     { selector: "header nav a", all: true, styles: { fontSize: "14px", fontWeight: "400" } },
@@ -69,21 +105,6 @@ globalThis.checkTypeRoles = () => {
       },
     },
   ];
-
-  // Colours are compared as rendered pixels: the build may serialise oklch()
-  // as an equivalent lab(), so comparing strings would test the serialiser.
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 1;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  const pixel = (value) => {
-    context.clearRect(0, 0, 1, 1);
-    context.fillStyle = "#000";
-    context.fillStyle = value;
-    context.fillRect(0, 0, 1, 1);
-    return [...context.getImageData(0, 0, 1, 1).data];
-  };
-  const isColour = (value) => typeof value === "string" && /^(oklch|oklab|lab|rgba?|color|color-mix)\(/.test(value);
-  const sameColour = (a, b) => pixel(a).every((channel, i) => Math.abs(channel - pixel(b)[i]) <= 2);
 
   const failures = [];
   for (const role of roles) {
