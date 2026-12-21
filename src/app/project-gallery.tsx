@@ -96,7 +96,7 @@ export function ProjectGallery({ projects }: { projects: FeaturedProject[] }) {
         }}
       >
         <article className={`project-detail tone-${selected.tone}`}>
-          <form method="dialog">
+          <form method="dialog" className="detail-controls">
             <button className="icon-button dialog-close" autoFocus aria-label="Close project">
               <Icon name="close" size={22} />
             </button>
@@ -113,7 +113,7 @@ export function ProjectGallery({ projects }: { projects: FeaturedProject[] }) {
             {selected.repository === "Router-RL" && <RoutingDemo />}
             <ul className="tags">{selected.stack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
             {selected.source && (
-              <a className="button button-dark" href={selected.source}>
+              <a className="text-link project-source-link" href={selected.source}>
                 <Icon name="github" /> View source <Icon name="upRight" size={15} />
               </a>
             )}
