@@ -1,5 +1,10 @@
 import { Contributions } from "@/app/contributions";
+import { Achievements } from "@/components/home/achievements";
+import { Experience } from "@/components/home/experience";
 import { Intro } from "@/components/home/intro";
+import { Projects } from "@/components/home/projects";
+import { Socials } from "@/components/home/socials";
+import { Stack } from "@/components/home/stack";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -16,6 +21,11 @@ export default function Home() {
       <main id="content" className="mx-auto w-full max-w-screen-sm py-14">
         <Intro />
         <Contributions />
+        <Projects />
+        <Experience />
+        <Achievements />
+        <Stack />
+        <Socials />
       </main>
       <SiteFooter />
     </div>
