@@ -16,7 +16,7 @@ export function Section({ id, title, action, className = "", children }: Section
     <section id={id} aria-labelledby={title ? titleId : undefined} className={`scroll-mt-12 px-4 py-6 ${className}`}>
       {title && (
         <div className="mb-4 flex items-center justify-between gap-4">
-          <h2 id={titleId} className="font-heading text-xl leading-snug font-medium text-balance text-primary italic">
+          <h2 id={titleId} className="font-heading text-xl font-medium text-balance text-primary italic">
             {title}
           </h2>
           {action}

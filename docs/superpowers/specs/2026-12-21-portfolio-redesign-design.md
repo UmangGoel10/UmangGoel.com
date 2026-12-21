@@ -238,7 +238,7 @@ the column, top border, `padding-block: 12px`.
 | Role line | Geist | 16px / 1.375 | 400 | muted-foreground | |
 | Intro prose | Geist | 14px / 24px | 400 | muted-foreground | paragraphs 8px apart |
 | Prose link | Geist | inherit | 500 | foreground | underline, offset auto |
-| Section title (h2) | Plus Jakarta Sans | 20px / 1.375 | 500 italic | primary | lowercase, ends with "." |
+| Section title (h2) | Plus Jakarta Sans | 20px / 28px | 500 italic | primary | lowercase, ends with "."; the reference's source asks for 1.375 but its class merge drops it, so 28px is what renders |
 | List item title | Geist | 16px / 1.5 | 400 | primary | underline on hover, offset 4px |
 | List item body | Geist | 14px / 20px | 400 | muted-foreground | |
 | Arrow link (lists) | Geist | 14px, or 12px in project rows | 400 | muted-foreground → primary | pattern 1 in the inventory |
