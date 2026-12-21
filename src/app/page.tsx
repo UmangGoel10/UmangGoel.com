@@ -1,3 +1,4 @@
+import { Contributions } from "@/app/contributions";
 import { Intro } from "@/components/home/intro";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -14,6 +15,7 @@ export default function Home() {
       <SiteHeader />
       <main id="content" className="mx-auto w-full max-w-screen-sm py-14">
         <Intro />
+        <Contributions />
       </main>
       <SiteFooter />
     </div>
