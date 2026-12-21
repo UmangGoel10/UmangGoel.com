@@ -1,6 +1,7 @@
 // Text-role checks for the home page. Load this file into the page on the dev
 // server (Playwright `page.addScriptTag({ path })`, or paste into DevTools),
-// then call `checkTypeRoles()`. It returns a list of failures; [] means every role
+// then call `checkTypeRoles()`. Mark the intro as seen first
+// (sessionStorage "home-intro-started" = "true"), or the profile is mid-animation. It returns a list of failures; [] means every role
 // matches docs/superpowers/specs/2026-12-21-portfolio-redesign-design.md.
 //
 // A role is { selector, styles?, all?, pseudo?, focus?, count? } or
