@@ -4,7 +4,7 @@ import { profile } from "@/app/portfolio";
 const links = [
   ["#about", "home"],
   ["#projects", "work"],
-  ["#performance", "extras"],
+  ["#github", "extras"],
   ["#socials", "contact"],
 ] as const;
 

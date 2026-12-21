@@ -20,10 +20,10 @@ export default function Home() {
       <SiteHeader />
       <main id="content" className="mx-auto w-full max-w-screen-sm py-14">
         <Intro />
-        <Contributions />
         <Projects />
         <Experience />
         <Achievements />
+        <Contributions />
         <Stack />
         <Socials />
       </main>

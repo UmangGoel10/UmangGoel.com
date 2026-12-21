@@ -28,7 +28,7 @@ export function Contributions() {
   const months = days.filter(({ date, row, column }) => row === 1 && date.getUTCDate() <= 7 && column > 2 && column < weeks - 1);
 
   return (
-    <Section id="performance" title="performance.">
+    <Section id="github" title="github.">
       {/* Right-to-left scrolling starts the view at the newest weeks on narrow screens. */}
       <div
         className="overflow-x-auto overflow-y-hidden [direction:rtl]"
