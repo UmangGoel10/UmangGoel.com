@@ -3,7 +3,19 @@
 import { useEffect, useRef } from "react";
 import { Icon } from "./icons";
 
-const seenKey = "umang-portfolio-greeting-v2";
+const seenKey = "umang-portfolio-greeting-v3";
+const greetings = [
+  ["en", "Hello."],
+  ["hi", "नमस्ते।"],
+  ["fr", "Bonjour."],
+  ["es", "Hola."],
+  ["it", "Ciao."],
+  ["ja", "こんにちは。"],
+  ["pt", "Olá."],
+  ["de", "Hallo."],
+];
+const revealAt = 2160;
+const curtainDuration = 760;
 
 export function Greeting() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -45,8 +57,8 @@ export function Greeting() {
         return;
       }
 
-      leave = window.setTimeout(() => overlay.setAttribute("data-leaving", ""), 1740);
-      close = window.setTimeout(finish, 2220);
+      leave = window.setTimeout(() => overlay.setAttribute("data-leaving", ""), revealAt);
+      close = window.setTimeout(finish, revealAt + curtainDuration);
     }
 
     const options = { signal: listeners.signal };
@@ -78,13 +90,19 @@ export function Greeting() {
         <Icon name="replay" size={15} /> Replay hello
       </button>
       <dialog className="greeting" ref={dialog} aria-label="Welcome to Umang Goel’s portfolio">
-        <span className="greeting-name">Umang Goel</span>
-        <div className="greeting-words" aria-hidden="true">
+        <div className="greeting-lockup" aria-hidden="true">
           <i />
-          <span lang="en">Hello.</span>
-          <span lang="hi">नमस्ते।</span>
-          <span lang="es">Hola.</span>
-          <span lang="fr">Bonjour.</span>
+          <div className="greeting-words">
+            {greetings.map(([language, word], index) => (
+              <span
+                lang={language}
+                key={language}
+                style={{ animationDelay: index === 0 ? "0ms" : `${380 + (index - 1) * 225}ms` }}
+              >
+                {word}
+              </span>
+            ))}
+          </div>
         </div>
         <button type="button" ref={skip} autoFocus className="greeting-skip">
           Skip intro <Icon name="upRight" size={16} />
