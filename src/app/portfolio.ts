@@ -18,6 +18,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/umang-goel-7a0b52311/",
   email: "f20240641@goa.bits-pilani.ac.in",
   codeforces: "https://codeforces.com/profile/UmangGoel19",
+  resume: "/umang-goel-resume.pdf",
 };
 
 export const projects: Project[] = [
