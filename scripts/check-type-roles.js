@@ -29,6 +29,16 @@ globalThis.checkTypeRoles = () => {
     { selector: "#about p.intro a", all: true, styles: { fontWeight: "500", color: "oklch(0.145 0 0)", textDecorationLine: "underline" } },
     { selector: "#about img", styles: { width: "60px", height: "60px", borderTopLeftRadius: /^(50%|[\d.]+e\+\d+px|9999px)$/ } },
     { selector: "footer p", all: true, styles: { fontSize: "12px", lineHeight: "16px", color: "oklch(0.556 0 0)" } },
+
+    // Task 4: performance (contributions)
+    { selector: "#performance [data-level]", all: true, styles: { width: "11px", height: "11px", borderTopLeftRadius: "2px" } },
+    { selector: "#performance [data-level='0']", styles: { backgroundColor: "oklch(0.556 0 0 / 0.05)" } },
+    { selector: "#performance [data-level='4']", styles: { backgroundColor: "oklch(0.556 0 0 / 0.8)" } },
+    { selector: "#performance [data-role='total']", styles: { fontSize: "14px", color: "oklch(0.556 0 0)" } },
+    // Review Focus 2: the calendar scrolls inside its own region on a phone
+    { selector: "#performance [role='region']", styles: { overflowX: "auto" } },
+    // Review Focus 1: nothing makes the page scroll sideways
+    { name: "no horizontal page overflow", assert: () => document.documentElement.scrollWidth <= window.innerWidth },
   ];
 
   // Colours are compared as rendered pixels: the build may serialise oklch()
@@ -43,7 +53,7 @@ globalThis.checkTypeRoles = () => {
     context.fillRect(0, 0, 1, 1);
     return [...context.getImageData(0, 0, 1, 1).data];
   };
-  const isColour = (value) => typeof value === "string" && /^(oklch|lab|rgb|color)\(/.test(value);
+  const isColour = (value) => typeof value === "string" && /^(oklch|oklab|lab|rgba?|color|color-mix)\(/.test(value);
   const sameColour = (a, b) => pixel(a).every((channel, i) => Math.abs(channel - pixel(b)[i]) <= 2);
 
   const failures = [];
