@@ -7,7 +7,6 @@ export type Project = {
   details: string[];
   stack: string[];
   cover: string;
-  tone: "blue" | "green" | "orange" | "pink";
   repository?: string;
 };
 
@@ -34,7 +33,6 @@ export const projects: Project[] = [
     ],
     stack: ["Agent memory", "Retrieval", "Systems design"],
     cover: "/art/tessera.webp",
-    tone: "blue",
     repository: "Tessera",
   },
   {
@@ -49,7 +47,6 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "PPO", "LLM routing"],
     cover: "/art/router.webp",
-    tone: "green",
     repository: "Router-RL",
   },
   {
@@ -64,7 +61,6 @@ export const projects: Project[] = [
     ],
     stack: ["React", "Bun", "Python", "Trigger.dev", "BAML"],
     cover: "/art/interview.webp",
-    tone: "orange",
     repository: "AI-Interview-Platform",
   },
   {
@@ -79,7 +75,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "Leaflet", "Photo Sphere Viewer", "Dijkstra’s algorithm"],
     cover: "/art/campus.webp",
-    tone: "pink",
   },
 ];
 
