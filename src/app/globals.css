@@ -37,6 +37,10 @@
   /* Darker than the reference's 0.708 so focus rings reach 3:1 (4.7:1 on white). */
   --ring: oklch(0.556 0 0);
   --radius: 0.625rem;
+
+  /* First-visit greeting (after mohanx.in): grey sheet, orange words. */
+  --intro-sheet: oklch(0.922 0 0);
+  --intro-accent: oklch(0.705 0.213 47.604);
 }
 
 @theme inline {
@@ -99,8 +103,8 @@ html[data-intro="play"] [data-intro-cover] {
   display: block;
   position: fixed;
   inset: -4px;
-  z-index: 3;
-  background-color: var(--background);
+  z-index: 60;
+  background-color: var(--intro-sheet);
   animation: intro-cover-failsafe 200ms ease-out 4s forwards;
 }
 
