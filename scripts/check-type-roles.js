@@ -19,6 +19,16 @@ globalThis.checkTypeRoles = () => {
     // Review Focus 3: keyboard focus is visible on links and buttons
     { selector: "a[data-button]", focus: true, styles: { boxShadow: /0px 0px 0px 3px/ } },
     { selector: "[data-arrow-link]", focus: true, styles: { outlineStyle: "solid", outlineWidth: "2px" } },
+
+    // Task 3: header, intro, footer
+    { selector: "header nav a", all: true, styles: { fontSize: "14px", fontWeight: "400" } },
+    { selector: "header", styles: { maxWidth: "640px", paddingTop: "40px", paddingLeft: "16px" } },
+    { selector: "#about h1", styles: { fontFamily: /^Geist/, fontSize: "24px", fontWeight: "600", lineHeight: "33px", letterSpacing: "-0.6px", color: "oklch(0.205 0 0)" } },
+    { selector: "#about [data-role='role']", styles: { fontSize: "16px", lineHeight: "22px", color: "oklch(0.556 0 0)" } },
+    { selector: "#about p.intro", styles: { fontSize: "14px", lineHeight: "24px", color: "oklch(0.556 0 0)" } },
+    { selector: "#about p.intro a", all: true, styles: { fontWeight: "500", color: "oklch(0.145 0 0)", textDecorationLine: "underline" } },
+    { selector: "#about img", styles: { width: "60px", height: "60px", borderTopLeftRadius: /^(50%|[\d.]+e\+\d+px|9999px)$/ } },
+    { selector: "footer p", all: true, styles: { fontSize: "12px", lineHeight: "16px", color: "oklch(0.556 0 0)" } },
   ];
 
   // Colours are compared as rendered pixels: the build may serialise oklch()
