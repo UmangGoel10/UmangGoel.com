@@ -85,7 +85,19 @@ globalThis.checkTypeRoles = () => {
     { selector: "#projects [data-arrow-link]", all: true, styles: { fontSize: "12px" } },
     { selector: "#socials [data-arrow-link]", all: true, styles: { fontSize: "14px" } },
     { selector: "#experience [data-role='dates']", all: true, styles: { fontSize: "14px", fontVariantNumeric: "tabular-nums", color: "oklch(0.556 0 0)" } },
-    { selector: "#stack [data-role='tech']", all: true, styles: { fontFamily: /^"Geist Mono"/, fontSize: "12px", lineHeight: "16px" } },
+    // Stack, after the reference's uses page: "01 Languages" labels and grey mono chips with logos.
+    { selector: "#stack [data-role='category']", all: true, styles: { fontSize: "14px", color: "oklch(0.556 0 0)" } },
+    { selector: "#stack [data-role='index']", all: true, styles: { fontFamily: /^"Geist Mono"/ } },
+    { name: "stack categories are numbered 01, 02, ...", assert: () => [...document.querySelectorAll("#stack [data-role='index']")].every((el, i) => el.textContent.trim() === String(i + 1).padStart(2, "0")) && document.querySelectorAll("#stack [data-role='index']").length === 4 },
+    { selector: "#stack [data-chip]", all: true, styles: { fontFamily: /^"Geist Mono"/, fontSize: "12px", fontWeight: "500", height: "20px", backgroundColor: "oklch(0.97 0 0)" } },
+    { selector: "#stack [data-chip] svg", all: true, styles: { width: "12px", height: "12px" } },
+    { name: "every stack tool has a logo", assert: () => document.querySelectorAll("#stack [data-chip]").length === 16 && document.querySelectorAll("#stack [data-chip] svg").length === 16 },
+    // Socials show logos in their brand colours.
+    { selector: "#socials svg[data-brand]", all: true, styles: { width: "16px", height: "16px" } },
+    { selector: "#socials svg[data-brand='github']", styles: { fill: "rgb(24, 23, 23)" } },
+    { selector: "#socials svg[data-brand='linkedin']", styles: { fill: "rgb(10, 102, 194)" } },
+    { selector: "#socials svg[data-brand='gmail']", styles: { fill: "rgb(234, 67, 53)" } },
+    { selector: "#socials svg[data-brand='codeforces'] path:nth-child(2)", styles: { fill: "rgb(31, 138, 203)" } },
     // Review Focus 5: a project without a repository shows no empty link slot
     {
       name: "Campus Street View row exists without a link",
