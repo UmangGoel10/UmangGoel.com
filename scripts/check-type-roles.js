@@ -10,6 +10,15 @@ globalThis.checkTypeRoles = () => {
     // Task 1: tokens and page shell
     { selector: "body", styles: { fontFamily: /^Geist/, backgroundColor: "oklch(1 0 0)", color: "oklch(0.145 0 0)" } },
     { selector: "main", styles: { maxWidth: "640px", paddingTop: "56px", paddingBottom: "56px" } },
+
+    // Task 2: shared text pieces
+    { selector: "section h2", all: true, styles: { fontFamily: /^"Plus Jakarta Sans"/, fontSize: "20px", fontStyle: "italic", fontWeight: "500", lineHeight: "27.5px", color: "oklch(0.205 0 0)" } },
+    { selector: "[data-arrow-link]", all: true, styles: { display: "inline-flex", columnGap: "2px", color: "oklch(0.556 0 0)" } },
+    { selector: "[data-arrow-link]", pseudo: "::after", all: true, styles: { height: "1.5px", width: "0px", bottom: "-2px", transitionDuration: "0.3s" } },
+    { selector: "a[data-button]", all: true, styles: { height: "32px", fontSize: "14px", fontWeight: "500", borderTopLeftRadius: "10px" } },
+    // Review Focus 3: keyboard focus is visible on links and buttons
+    { selector: "a[data-button]", focus: true, styles: { boxShadow: /0px 0px 0px 3px/ } },
+    { selector: "[data-arrow-link]", focus: true, styles: { outlineStyle: "solid", outlineWidth: "2px" } },
   ];
 
   // Colours are compared as rendered pixels: the build may serialise oklch()
