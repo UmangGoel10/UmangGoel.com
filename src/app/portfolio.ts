@@ -18,6 +18,7 @@ export const profile = {
   github: `https://github.com/${githubUsername}`,
   linkedin: "https://www.linkedin.com/in/umang-goel-7a0b52311/",
   email: "f20240641@goa.bits-pilani.ac.in",
+  codeforces: "https://codeforces.com/profile/UmangGoel19",
 };
 
 export const projects: Project[] = [
@@ -111,7 +112,7 @@ export const experience = [
 
 export const achievements = [
   { title: "ICPC Regionalist", detail: "Qualified for the 2026 ICPC Regionals." },
-  { title: "Codeforces Specialist", detail: "1597 peak rating.", href: "https://codeforces.com/profile/UmangGoel19" },
+  { title: "Codeforces Specialist", detail: "1597 peak rating.", href: profile.codeforces },
   { title: "100% merit scholarship", detail: "Awarded to the top 2% at BITS Pilani, Goa." },
 ];
 
